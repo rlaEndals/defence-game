@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gacha Tower Defense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="global-header">
+        <span>💎 보유 골드: <span id="global-gold">0</span> G</span>
+        <button onclick="resetGameData()" class="btn-small danger">데이터 초기화</button>
+    </div>
+
+    <div id="main-screen" class="screen active">
+        <h1>타워 디펜스</h1>
+        <p>재화를 모아 유닛을 뽑고 강력한 부대를 만드세요!</p>
+        <div class="menu-buttons">
+            <button onclick="goToShop()">🏰 유닛 뽑기 (상점)</button>
+            <button onclick="goToSquad()">⚔️ 부대 편성</button>
+            <button onclick="goToBattle()">▶️ 전투 시작</button>
+        </div>
+    </div>
+
+    <div id="shop-screen" class="screen">
+        <h2>유닛 상점</h2>
+        <p>1회 뽑기 비용: <span style="color:gold">100 G</span></p>
+        
+        <div id="gacha-result-area">
+            <div id="gacha-placeholder">?</div>
+        </div>
+
+        <div>
+            <button onclick="drawUnit()" class="btn-primary">100G로 뽑기</button>
+            <button onclick="goBack('main-screen')">뒤로가기</button>
+        </div>
+    </div>
+
+    <div id="squad-screen" class="screen">
+        <h2>부대 편성</h2>
+        <p>전투에 나갈 유닛을 선택하세요 (최대 6명)</p>
+
+        <div class="squad-section">
+            <h3>출전 부대 (<span id="squad-count">0</span>/6)</h3>
+            <div id="my-squad-list" class="unit-grid"></div>
+        </div>
+
+        <div class="inventory-section">
+            <h3>보유 유닛 (인벤토리)</h3>
+            <div id="my-inventory-list" class="unit-grid"></div>
+        </div>
+
+        <button onclick="goBack('main-screen')" class="btn-primary" style="margin-top: 20px;">편성 완료</button>
+    </div>
+
+    <div id="battle-screen" class="screen">
+        <div id="battle-ui-top">
+            <span>Stage: <span id="current-stage">1</span></span>
+            <span>👾 남은 적: <span id="enemies-left">0</span></span> <span>❤️ Life: <span id="life-display">20</span></span>
+            <span>⚡ Mana: <span id="mana-display">100</span></span>
+            <button onclick="endBattle()" class="btn-small danger">항복/나가기</button>
+        </div>
+        
+        <canvas id="game-canvas" width="800" height="500"></canvas>
+        
+        <div id="battle-ui-bottom">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
